@@ -81,3 +81,9 @@ alias tmuxy="tmuxifier"
 
 eval "$(/opt/homebrew/bin/mise activate zsh)"
 . "/Users/gawrgare/.deno/env"
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
+
+# Vite+ bin (https://viteplus.dev)
+. "~/.config/vite-plus/env"

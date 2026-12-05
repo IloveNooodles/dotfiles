@@ -53,7 +53,7 @@ let
     pkgs-unstable.talosctl
     pkgs-unstable.cilium-cli
     pkgs-unstable.tailwindcss_4
-    pkgs-unstable.mold
+    # pkgs-unstable.mold
 
     # Tools (from stable)
     pkgs.awscli2

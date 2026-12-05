@@ -1,1 +1,2 @@
-source ~/.config/vite-plus/env.fish
+# Vite+ bin (https://viteplus.dev)
+source "~/.config/vite-plus/env.fish"

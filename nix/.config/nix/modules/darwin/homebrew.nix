@@ -31,6 +31,7 @@
       "jj"
       "raine/workmux/workmux"
       "siderolabs/tap/sidero-tools"
+      "mold"
     ];
 
     casks = [

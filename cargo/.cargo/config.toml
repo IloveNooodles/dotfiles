@@ -4,7 +4,7 @@
 
 # Experimental parallel compiler frontend
 [build]
-rustflags = ["-Zthreads=8"]
+rustflags = ["-Zunstable-options", "--jobs-frontend=8"]
 
 # Enable experimental Cargo features
 [unstable]
@@ -17,7 +17,7 @@ codegen-backend = true
 # Linux x86_64 - GCC + mold
 [target.x86_64-unknown-linux-gnu]
 linker = "gcc"
-rustflags = ["-Zthreads=8", "-C", "link-arg=-fuse-ld=mold"]
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 
 # macOS Apple Silicon - Clang + Apple linker
 [target.aarch64-apple-darwin]
