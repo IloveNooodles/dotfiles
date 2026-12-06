@@ -22,10 +22,16 @@ rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 # macOS Apple Silicon - Clang + Apple linker
 [target.aarch64-apple-darwin]
 linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 
 # macOS Intel - Clang + Apple linker
 [target.x86_64-apple-darwin]
 linker = "clang"
+rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+
+[target.wasm32-unknown-unknown]
+# Cranelift cannot compile WebAssembly; keep native builds on their default backend.
+rustflags = ["-Zcodegen-backend=llvm"]
 
 # =========================================
 # Development profile - Fast compilation
