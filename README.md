@@ -32,6 +32,13 @@ My desktop configuration for various tools
 - ghostty
 - agents
 - codex
+- cargo
+- herdr
+- nix
+- rex
+- sketchybar
+- workmux
+- yazi
 
 ## Agents (Claude Code, Codex, OpenCode, Pi)
 
