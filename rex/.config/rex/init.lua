@@ -28,13 +28,69 @@ rex.bind("ctrl+a>7", "client.tab.goto", { index = 7 })
 rex.bind("ctrl+a>8", "client.tab.goto", { index = 8 })
 rex.bind("ctrl+a>9", "client.tab.goto", { index = 9 })
 rex.bind("ctrl+a>h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+h", "pane.focus", { direction = "left" })
 rex.bind("ctrl+a>j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+j", "pane.focus", { direction = "down" })
 rex.bind("ctrl+a>k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+k", "pane.focus", { direction = "up" })
 rex.bind("ctrl+a>l", "pane.focus", { direction = "right" })
-rex.bind("ctrl+l", "pane.focus", { direction = "right" })
+-- Session layouts, migrated from tmuxifier (~/.tmuxifier/layouts).
+local shell = "com.superlogical.terminal.shell"
+
+-- Every layout names machine-local directories, so they live in local.lua,
+-- which stays out of the dotfiles repo.
+local layouts = {}
+local loaded, extra = pcall(dofile, "/Users/gawrgare/.config/rex/local.lua")
+if loaded and type(extra) == "table" then
+	for label, spec in pairs(extra) do
+		layouts[label] = spec
+	end
+end
+
+local function open_layout(label, spec)
+	local listed = rex.call("session.list")
+	for _, session in ipairs(listed and listed.sessions or {}) do
+		if session.label == label then
+			return { session_id = session.session_id, existing = true }
+		end
+	end
+
+	local windows = {}
+	for _, tab in ipairs(spec.windows) do
+		windows[#windows + 1] = {
+			window_label = tab.label,
+			layout = rex.layout.block({
+				flavor = shell,
+				options = { cwd = tab.cwd, command = tab.command },
+			}),
+		}
+	end
+
+	local created, err = rex.call("session.create", {
+		label = label,
+		initial_windows = windows,
+	})
+	if err ~= nil then
+		error(err, 0)
+	end
+
+	return { session_id = created.session_id }
+end
+
+for label, spec in pairs(layouts) do
+	rex.action({
+		name = "layout_" .. label,
+		title = "Open " .. label .. " layout",
+		keywords = "tmuxifier session",
+		run = function()
+			return open_layout(label, spec)
+		end,
+	})
+end
+
+local path = (os.getenv("HOME") or "") .. "/.local/share/nvim/lazy/rex-navigator.nvim/rex/rex-navigator.lua"
+local ok, nav = pcall(dofile, path)
+if ok and type(nav) == "table" and nav.setup then
+	nav.setup()
+end
+
 rex.bind("ctrl+a>v", "pane.split", { direction = "right" })
 rex.bind("ctrl+a>x", "pane.close")
 rex.bind("ctrl+a>z", "pane.zoom")
